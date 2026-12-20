@@ -1,2 +1,9 @@
 notas_icaro/
 .env
+*checkpoint*
+
+.python-version
+pyproject.toml
+src/
+uv.lock
+
