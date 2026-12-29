@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agente de clima y matemática</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="ancho">
+      <h1>¿Qué querés saber?</h1>
+      <p class="bajada">Preguntá por el clima de una ciudad o pedí una cuenta, y mirá cómo el agente llega a la respuesta.</p>
+
+      <div id="aviso" class="aviso" hidden></div>
+
+      <form id="form">
+        <label for="pregunta" class="oculto">Tu consulta</label>
+        <textarea id="pregunta" rows="2" maxlength="1500" required autofocus
+          placeholder="Escribí tu consulta…"></textarea>
+        <div class="acciones">
+          <span class="ayuda">Enter envía, Shift+Enter agrega una línea</span>
+          <button id="enviar" type="submit">Enviar</button>
+        </div>
+      </form>
+
+      <div id="ejemplos" class="ejemplos" role="group" aria-label="Ejemplos">
+        <button type="button">¿Cómo está el clima en Mendoza?</button>
+        <button type="button">¿Cuánto es (18 + 24) × 3,5?</button>
+        <button type="button">Temperatura en Ushuaia, en Fahrenheit</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="ancho columnas">
+    <section aria-labelledby="t-recorrido">
+      <h2 id="t-recorrido">Recorrido del grafo</h2>
+
+      <svg id="mapa" viewBox="0 0 500 178" role="img" aria-label="Mapa del grafo: guardrail, llm_call y tool_node">
+        <defs>
+          <marker id="punta" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7"
+            markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 8 4 0 8z" fill="context-stroke"/></marker>
+        </defs>
+        <g class="aristas" marker-end="url(#punta)">
+          <path data-arista="START-guardrail" d="M34 46H66"/>
+          <path data-arista="guardrail-llm_call" d="M168 46H206"/>
+          <path data-arista="guardrail-END" d="M118 68V130Q118 148 136 148H236"/>
+          <path data-arista="llm_call-tool_node" d="M302 38H356"/>
+          <path data-arista="tool_node-llm_call" d="M358 56H304"/>
+          <path data-arista="llm_call-END" d="M255 68V130"/>
+        </g>
+        <g data-nodo="START" class="extremo"><circle cx="22" cy="46" r="11"/><text x="22" y="22">START</text></g>
+        <g data-nodo="guardrail"><rect x="68" y="24" width="100" height="44" rx="10"/><text x="118" y="51">guardrail</text></g>
+        <g data-nodo="llm_call"><rect x="208" y="24" width="94" height="44" rx="10"/><text x="255" y="51">llm_call</text></g>
+        <g data-nodo="tool_node"><rect x="358" y="24" width="104" height="44" rx="10"/><text x="410" y="51">tool_node</text></g>
+        <g data-nodo="END" class="extremo"><circle cx="255" cy="148" r="16"/><text x="280" y="153" class="izq">END</text></g>
+      </svg>
+
+      <p id="recorrido-vacio" class="vacio">Cada llamada va a aparecer acá en el orden en que se ejecuta.</p>
+      <ol id="recorrido" aria-live="polite"></ol>
+    </section>
+
+    <section aria-labelledby="t-respuesta">
+      <h2 id="t-respuesta">Respuesta</h2>
+      <p id="consulta" class="consulta"></p>
+      <div id="respuesta" aria-live="polite"><p class="vacio">Todavía no hiciste ninguna consulta.</p></div>
+      <dl id="resumen" hidden></dl>
+    </section>
+  </main>
+</body>
+</html>
